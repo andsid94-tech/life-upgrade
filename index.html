@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Денежное мышление — Конспект курса Миши Тимочки</title>
+<style>
+  :root {
+    --bg: #0f0f13;
+    --card: #17171f;
+    --card2: #1e1e28;
+    --accent: #7c6dfa;
+    --accent2: #c084fc;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --border: #2d2d3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+  }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #1a0a3a 0%, #0f0f13 50%, #0a1a2a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 60px 20px 40px;
+    text-align: center;
+  }
+  .hero .tag {
+    display: inline-block;
+    background: rgba(124,109,250,0.15);
+    color: var(--accent2);
+    border: 1px solid rgba(124,109,250,0.3);
+    border-radius: 100px;
+    padding: 4px 16px;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(28px, 5vw, 52px);
+    font-weight: 800;
+    background: linear-gradient(135deg, #fff 30%, var(--accent2));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 16px;
+  }
+  .hero p {
+    color: var(--muted);
+    font-size: 18px;
+    max-width: 600px;
+    margin: 0 auto 32px;
+  }
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-stat { text-align: center; }
+  .hero-stat .num { font-size: 28px; font-weight: 800; color: var(--accent); }
+  .hero-stat .label { font-size: 13px; color: var(--muted); }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,15,19,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 20px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav::-webkit-scrollbar { display: none; }
+  nav a {
+    color: var(--muted);
+    text-decoration: none;
+    padding: 14px 16px;
+    font-size: 14px;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: all 0.2s;
+  }
+  nav a:hover, nav a.active { color: var(--accent2); border-bottom-color: var(--accent); }
+
+  /* LAYOUT */
+  .container { max-width: 900px; margin: 0 auto; padding: 40px 20px; }
+
+  /* SECTIONS */
+  .section {
+    margin-bottom: 60px;
+    scroll-margin-top: 60px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .section-num {
+    width: 48px; height: 48px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 800;
+    flex-shrink: 0;
+  }
+  .num-1 { background: linear-gradient(135deg, #7c6dfa, #c084fc); }
+  .num-2 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .num-3 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+  .num-plan { background: linear-gradient(135deg, #ec4899, #8b5cf6); }
+
+  .section-title { font-size: 26px; font-weight: 700; }
+  .section-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+  /* CARDS */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s;
+  }
+  .card:hover { border-color: rgba(124,109,250,0.4); }
+
+  .card-title {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .badge {
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 100px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+  .badge-purple { background: rgba(124,109,250,0.2); color: var(--accent2); }
+  .badge-gold { background: rgba(245,158,11,0.2); color: var(--gold); }
+  .badge-green { background: rgba(16,185,129,0.2); color: var(--green); }
+  .badge-red { background: rgba(239,68,68,0.2); color: var(--red); }
+
+  .card p { color: var(--muted); font-size: 15px; }
+
+  /* KEY INSIGHT */
+  .insight {
+    background: linear-gradient(135deg, rgba(124,109,250,0.08), rgba(192,132,252,0.05));
+    border: 1px solid rgba(124,109,250,0.25);
+    border-left: 4px solid var(--accent);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin: 16px 0;
+  }
+  .insight-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--accent);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .insight p { color: var(--text); font-size: 15px; }
+
+  /* SCENARIO GRID */
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+    margin: 16px 0;
+  }
+  .scenario-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .scenario-card .s-title {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .scenario-card .s-desc { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .scenario-card .s-fix {
+    font-size: 13px;
+    color: var(--green);
+    background: rgba(16,185,129,0.08);
+    border-radius: 8px;
+    padding: 8px 12px;
+  }
+  .s-icon { font-size: 20px; }
+
+  /* ILLUSIONS */
+  .illusion {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 12px;
+    position: relative;
+    overflow: hidden;
+  }
+  .illusion::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    background: var(--red);
+  }
+  .illusion .i-title {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .illusion .i-desc { font-size: 14px; color: var(--muted); margin-bottom: 10px; }
+  .illusion .i-fix {
+    font-size: 14px;
+    color: var(--green);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .illusion .i-fix::before { content: '→'; flex-shrink: 0; }
+
+  /* PLAN */
+  .plan-month {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    margin-bottom: 20px;
+    overflow: hidden;
+  }
+  .plan-month-header {
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .plan-month-num {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 18px;
+    flex-shrink: 0;
+  }
+  .m1 { background: linear-gradient(135deg, #7c6dfa, #c084fc); }
+  .m2 { background: linear-gradient(135deg, #f59e0b, #f97316); }
+  .m3 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+
+  .plan-month-title { font-size: 18px; font-weight: 700; }
+  .plan-month-sub { font-size: 13px; color: var(--muted); }
+
+  .plan-weeks { padding: 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+
+  .week {
+    background: var(--card2);
+    border-radius: 10px;
+    padding: 16px;
+  }
+  .week-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--accent2);
+    margin-bottom: 10px;
+  }
+  .week ul { list-style: none; }
+  .week ul li {
+    font-size: 14px;
+    color: var(--muted);
+    padding: 5px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .week ul li::before {
+    content: '◇';
+    color: var(--accent);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* CHECKLIST */
+  .checklist { list-style: none; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 15px;
+    cursor: pointer;
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .checklist li .check {
+    width: 22px; height: 22px;
+    border: 2px solid var(--border);
+    border-radius: 6px;
+    flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    margin-top: 1px;
+  }
+  .checklist li.done .check {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .checklist li.done .check::after { content: '✓'; color: white; font-size: 13px; font-weight: 700; }
+  .checklist li.done .text { text-decoration: line-through; color: var(--muted); }
+
+  /* CHAT */
+  .chat-section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    position: sticky;
+    bottom: 0;
+  }
+  .chat-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .chat-avatar {
+    width: 36px; height: 36px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+  }
+  .chat-name { font-weight: 700; font-size: 15px; }
+  .chat-status { font-size: 12px; color: var(--green); }
+
+  .chat-messages {
+    padding: 20px 24px;
+    min-height: 120px;
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .msg {
+    max-width: 80%;
+    padding: 12px 16px;
+    border-radius: 14px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .msg-bot {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    align-self: flex-start;
+    border-bottom-left-radius: 4px;
+  }
+  .msg-user {
+    background: linear-gradient(135deg, var(--accent), rgba(192,132,252,0.8));
+    color: white;
+    align-self: flex-end;
+    border-bottom-right-radius: 4px;
+  }
+  .msg-time { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+  .chat-input-wrap {
+    padding: 16px 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    gap: 10px;
+  }
+  .chat-input {
+    flex: 1;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 16px;
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .chat-input:focus { border-color: var(--accent); }
+  .chat-input::placeholder { color: var(--muted); }
+  .chat-send {
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    border-radius: 10px;
+    padding: 10px 20px;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+  .chat-send:hover { opacity: 0.85; }
+  .chat-send:disabled { opacity: 0.4; cursor: not-allowed; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 40px 0; }
+
+  /* QUICK ACTIONS */
+  .quick-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 10px;
+    margin: 20px 0;
+  }
+  .qa-btn {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+  }
+  .qa-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: rgba(124,109,250,0.08);
+  }
+
+  /* PROGRESS BAR */
+  .progress-wrap { margin: 20px 0; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .progress-bar {
+    height: 8px;
+    background: var(--card2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    transition: width 0.5s ease;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(80px);
+    background: var(--card);
+    border: 1px solid var(--green);
+    color: var(--green);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 999;
+    transition: transform 0.3s ease;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* LOADING */
+  .typing {
+    display: flex;
+    gap: 4px;
+    align-items: center;
+    padding: 12px 16px;
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    border-bottom-left-radius: 4px;
+    align-self: flex-start;
+    width: fit-content;
+  }
+  .typing span {
+    width: 6px; height: 6px;
+    background: var(--muted);
+    border-radius: 50%;
+    animation: bounce 1.2s infinite;
+  }
+  .typing span:nth-child(2) { animation-delay: 0.2s; }
+  .typing span:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes bounce {
+    0%, 60%, 100% { transform: translateY(0); }
+    30% { transform: translateY(-6px); }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="tag">💰 Курс Миши Тимочки · 3 урока</div>
+  <h1>Денежное мышление</h1>
+  <p>Конспект бесплатного курса о причинах застревания в деньгах, денежных сценариях и плане изменений на 90 дней</p>
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <div class="num">6</div>
+      <div class="label">причин тормоза</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">20</div>
+      <div class="label">денежных сценариев</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">5</div>
+      <div class="label">иллюзий, которые держат</div>
+    </div>
+    <div class="hero-stat">
+      <div class="num">90</div>
+      <div class="label">дней до изменений</div>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#lesson1" class="active">Урок 1: Мышление</a>
+  <a href="#lesson2">Урок 2: Сценарии</a>
+  <a href="#lesson3">Урок 3: План 90 дней</a>
+  <a href="#implementation">Внедрение</a>
+  <a href="#chat">Задать вопрос</a>
+</nav>
+
+<div class="container">
+
+  <!-- LESSON 1 -->
+  <section class="section" id="lesson1">
+    <div class="section-header">
+      <div class="section-num num-1">1</div>
+      <div>
+        <div class="section-title">Скрытые причины застревания в деньгах</div>
+        <div class="section-sub">Урок 1 · Почему старания не дают результата</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Главная мысль</div>
+      <p>90% результатов в деньгах зависит от мышления, а не от инструментов. Все инструменты уже есть в открытом доступе — но лишь 5% людей их реально внедряют. Разница — во внутренней прошивке.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <span>❌</span> Причина 1: Не принял финального решения
+        <span class="badge badge-purple">ПРИОРИТЕТ</span>
+      </div>
+      <p>Большинство людей пришли «посмотреть и подумать», а не принять решение. Принять решение — значит <strong>перейти в ту ветку реальности, где у тебя есть результат</strong>. Это не пожелание и не надежда — это отсечение плана Б.</p>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Как выглядит настоящее решение</div>
+      <p>Человек, решивший бросить курить, просто не берёт в рот сигарету. Никогда. Человек, решивший вести блог — снимает рилсы 2-3 раза в неделю без вопроса «моё это или не моё».</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>⏮</span> Причина 2: Застрял в прошлом</div>
+      <p>Мозг выстраивает жизнь на основе прошлого опыта. Вся жизнь — это продолжение хода событий, начатого давно. Но <strong>прошлое ≠ будущее</strong>. Ты можешь начать новую главу в любой момент, поблагодарив предыдущую.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🎯</span> Причина 3: Расфокус — пытаешься делать всё</div>
+      <p>За один период жизни можно измениться только в одном направлении. Вода из пожарного шланга гнёт железо, из распылителя — нет. <strong>Одна цель > 10 целей.</strong> Только когда одна задача сделана на 100% — переходишь к следующей.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>⚙️</span> Причина 4: Гоняешься за разовыми задачами вместо системы</div>
+      <p>«Как найти клиента» ≠ «Как выстроить маркетинг на 100 клиентов в месяц». Системы работают долгосрочно. Система = стратегия + дисциплина + привычки + среда. Минимум год, чтобы система заработала.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🔋</span> Причина 5: Живёшь в болоте — нет новой среды</div>
+      <p>Твоё эмоциональное состояние определяется тем, что тебя окружает. Хочется только то, что знакомо и нормально. Чтобы прокачать хотелку — нужно попасть в новую среду, увидеть людей с другими результатами и проживать новый опыт.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span>🧠</span> Причина 6: Тебе невыгодно расти (бессознательный саботаж)</div>
+      <p>Мозг уже всё просчитал: плюсы и минусы каждого уровня дохода. И если ты на 75к — значит мозг решил, что это оптимально. Например: девушка не зарабатывает миллион, чтобы не нарушить патриархальный баланс в семье. Нужно найти свою настоящую причину сопротивления.</p>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Упражнение</div>
+      <p>Напиши прямо сейчас: <strong>«Какое одно решение я могу принять сегодня, чтобы оно поменяло мою жизнь?»</strong> Не пожелание — а решение, после которого план Б исчезает.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- LESSON 2 -->
+  <section class="section" id="lesson2">
+    <div class="section-header">
+      <div class="section-num num-2">2</div>
+      <div>
+        <div class="section-title">Денежные сценарии</div>
+        <div class="section-sub">Урок 2 · Почему ты раз за разом саботируешь себя на одной сумме</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Главная мысль</div>
+      <p>Деньги — это игра, где твой уровень = твой доход. Чтобы вырасти в деньгах, нужно прокачать оба слоя: <strong>внутренний</strong> (идентичность, сценарии, установки) и <strong>внешний</strong> (ниша, продукт, маркетинг, продажи). Дисбаланс = потолок.</p>
+    </div>
+
+    <div style="margin-bottom: 20px;">
+      <div class="card-title" style="margin-bottom: 16px; font-size: 18px;">🎮 4 типа игроков</div>
+      <div class="scenario-grid">
+        <div class="scenario-card">
+          <div class="s-title"><span class="s-icon">😴</span> Нубы</div>
+          <div class="s-desc">Не развивают ни внутренний, ни внешний слой. Сериалы, игры — не в игре вообще.</div>
+        </div>
+        <div class="scenario-card">
+          <div class="s-title"><span class="s-icon">🪨</span> Камни</div>
+          <div class="s-desc">Верят только в твёрдые инструменты, отрицают психологию. Ходят по кругу годами.</div>
+        </div>
+        <div class="scenario-card">
+          <div class="s-title"><span class="s-icon">🧘</span> Убудовцы</div>
+          <div class="s-desc">Увлечены просветлением. Не хватает конкретных бизнес-действий.</div>
+        </div>
+        <div class="scenario-card" style="border-color: rgba(16,185,129,0.4);">
+          <div class="s-title"><span class="s-icon">💰</span> Миллионеры</div>
+          <div class="s-desc">Развиты оба слоя — и внутренний, и внешний. Единственный путь к стабильному результату.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card-title" style="margin-bottom: 16px; font-size: 18px;">⚡ 8 денежных сценариев — найди свой</div>
+
+    <!-- Сценарий 1 -->
+    <div class="card" style="border-color: rgba(16,185,129,0.3);">
+      <div class="card-title"><span>🏆</span> Играть, чтобы выиграть <span class="badge badge-green">ЗДОРОВЫЙ</span></div>
+      <p>Видит цель — строит путь к ней. Стратег, гибкий, делегирует, отсекает лишнее. Всё, что делает — ведёт к конкретной победе. Если что-то не работает — меняет подход, не бросает игру.</p>
+    </div>
+
+    <!-- Сценарий 2 -->
+    <div class="card">
+      <div class="card-title"><span>🎨</span> Играть, чтобы играть</div>
+      <p><strong>Кто:</strong> Художник, нетворкер, вечный стартапер. Любит процесс, не думает про результат. Готовит «большой проект» годами, но никогда не выходит в реальный мир.<br><br>
+      <strong>Корни:</strong> Хвалили за участие, а не за победу. Процесс ценнее результата.<br><br>
+      <strong style="color: var(--green);">Решение:</strong> Поставь одну измеримую цель на 90 дней (не «вести блог», а «20 клиентов, 300к выручки»). Каждый день спрашивай: «Что я сегодня сделал, что приблизило меня к цифре?»</p>
+    </div>
+
+    <!-- Сценарий 3 -->
+    <div class="card">
+      <div class="card-title"><span>🤦</span> Играть, чтобы не выиграть</div>
+      <p><strong>Кто:</strong> Саботажник, «Я так стараюсь», Вечный спринтер, Максималист. Почти доходит до результата и срывается. Много делает, но не то. Берёт задачи не по размеру и выгорает.<br><br>
+      <strong>Корни:</strong> Победа ассоциируется с опасностью (исключили из коллектива, отожмут бизнес и т.д.).<br><br>
+      <strong style="color: var(--green);">Решение:</strong> Напиши 10 концов фразы «Если я выиграю, то...». Возьми одну откладываемую задачу и доведи до конца за 72 часа. Увидишь — последствия победы в реальности гораздо меньше, чем в голове.</p>
+    </div>
+
+    <!-- Сценарий 4 -->
+    <div class="card">
+      <div class="card-title"><span>😰</span> Играть, чтобы не проиграть</div>
+      <p><strong>Кто:</strong> Жопник, Троешник, Хамелеон, Заложник зарплаты. Мотивирует только страх — живёт от кризиса к кризису. Делает ровно столько, чтобы не уволили. Занимается тем клиентом, который орёт.<br><br>
+      <strong>Корни:</strong> Нестабильная среда детства. Ругали за плохие оценки, за риск. Единственная мотивация — избежать боли.<br><br>
+      <strong style="color: var(--green);">Решение:</strong> 1) Создай финансовую подушку — откладывай 10% с каждого поступления. 2) Каждый понедельник планируй неделю до пожаров. 3) Поставь одну цель от желания, а не от страха.</p>
+    </div>
+
+    <!-- Сценарий 5 -->
+    <div class="card">
+      <div class="card-title"><span>🌬️</span> Не играть, но хотеть выиграть</div>
+      <p><strong>Кто:</strong> Темщик, Принцесса, Воздухан, Коллекционер вебинаров. Перекладывает ответственность — на тему, на другого человека, на идею, на знания. Не делает реальных действий — ждёт волшебной таблетки.<br><br>
+      <strong>Корни:</strong> Не было опыта самостоятельной ответственности и доведения до результата.<br><br>
+      <strong style="color: var(--green);">Решение:</strong> Первое действие — без подготовки. Любая идея, не ставшая действием за 72 часа, удаляется навсегда. Ввяжись в реальную игру.</p>
+    </div>
+
+    <!-- Сценарии 6-8 -->
+    <div class="card">
+      <div class="card-title"><span>🔥</span> Другие сценарии</div>
+      <p><strong>Не играть (просто нет):</strong> Совсем вне игры, не осознаёт возможностей.<br><br>
+      <strong>Играть, чтобы проиграть (жертва):</strong> Неосознанно создаёт катастрофы, ищет сочувствие через страдание. Корни — единственный способ получить внимание в детстве.<br><br>
+      <strong>Играть, чтобы не играть (отшельник):</strong> Начинает, чтобы доказать, что это не работает, и уйти с чистой совестью.</p>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Ключевой вопрос</div>
+      <p>Какой сценарий — твой? Запиши честно. Не тот, который хочется иметь — а тот, в котором ты реально живёшь большую часть времени.</p>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- LESSON 3 -->
+  <section class="section" id="lesson3">
+    <div class="section-header">
+      <div class="section-num num-3">3</div>
+      <div>
+        <div class="section-title">5 иллюзий и план на 90 дней</div>
+        <div class="section-sub">Урок 3 · Как начать прямо сейчас</div>
+      </div>
+    </div>
+
+    <div class="insight">
+      <div class="insight-label">Главная мысль</div>
+      <p>Расти можно только в реальности. Иллюзия = много рандомной активности, которая не влияет на факт. Реальность = измеримые результаты растут. Все 5 иллюзий лечатся одним — <strong>действием в реальном мире.</strong></p>
+    </div>
+
+    <div class="card-title" style="margin-bottom: 16px; font-size: 18px;">🚧 5 иллюзий, которые держат годами</div>
+
+    <div class="illusion">
+      <div class="i-title">Иллюзия 1: «Вот-вот...»</div>
+      <div class="i-desc">«Вот досмотрю курс, вот сделаю фотосессию, вот сдам сессию — тогда начну». Эффект кулис: за каким-то событием волшебно всё решится. Можно быть в этом годами.</div>
+      <div class="i-fix">Делай то, что можешь, с тем, что есть, там, где ты есть. Начать можно только сейчас, только таким, какой ты есть.</div>
+    </div>
+
+    <div class="illusion">
+      <div class="i-title">Иллюзия 2: «Я готовлю нечто большое»</div>
+      <div class="i-desc">Мечтаешь сразу о миллионе, строишь грандиозные планы — но не сделал ещё первого шага. Пытаешься построить космолёт, не умея ездить на самокате.</div>
+      <div class="i-fix">Сфокусируйся на ближайшем. Первые 100 подписчиков, первые 10к руб. с блога. Рост — всегда планомерный, по ступенькам.</div>
+    </div>
+
+    <div class="illusion">
+      <div class="i-title">Иллюзия 3: «Я пока недостаточно...»</div>
+      <div class="i-desc">«Я толстый, у меня нет макбука, рынок переполнен, много крутых конкурентов». Нельзя начать, пока не станешь другим.</div>
+      <div class="i-fix">Техника смены значений: переформулируй каждый «недостаток» как преимущество. «Я толстый → люди будут считать меня своим и следить за моим путём». Ты не должен быть лучше других — только собой.</div>
+    </div>
+
+    <div class="illusion">
+      <div class="i-title">Иллюзия 4: «Я проклятый — у меня не работает»</div>
+      <div class="i-desc">«Я уже всё пробовал, лично у меня не работает то, что работает у других». Ищешь магическую причину вместо закономерности.</div>
+      <div class="i-fix">Мышление «рецепта борща»: если не получился борщ — значит нарушен рецепт, а не ты «непригоден для варки». Найди, какой именно ингредиент нарушен.</div>
+    </div>
+
+    <div class="illusion">
+      <div class="i-title">Иллюзия 5: «Меня осудят»</div>
+      <div class="i-desc">Чужие люди на старте тебя не осудят — им вообще на тебя плевать. Близкие осуждают именно на старте, а при успехе — перестают смотреть. Хейт в 99% — это сообщение комментатора самому себе.</div>
+      <div class="i-fix">Поговори с близкими по душам, попроси поддержку конкретно. Если не хотят — скрой от них эту сферу. Самый действенный способ — войти в страх и увидеть, что мир не рухнул.</div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- IMPLEMENTATION PLAN -->
+  <section class="section" id="implementation">
+    <div class="section-header">
+      <div class="section-num num-plan">90</div>
+      <div>
+        <div class="section-title">План внедрения на 90 дней</div>
+        <div class="section-sub">Последовательно — одно за раз. Не всё сразу.</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label">
+        <span>Общий прогресс внедрения</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Месяц 1 -->
+    <div class="plan-month">
+      <div class="plan-month-header">
+        <div class="plan-month-num m1">1</div>
+        <div>
+          <div class="plan-month-title">Месяц 1: Осознание и решение</div>
+          <div class="plan-month-sub">Урок 1 + фундамент мышления · Недели 1-4</div>
+        </div>
+      </div>
+      <div class="plan-weeks">
+        <div class="week">
+          <div class="week-title">Неделя 1 · Диагностика</div>
+          <ul class="checklist" id="cl-1">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Честно ответить: в каком из 6 пунктов застрял больше всего? Записать</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать финальное решение — одну главную цель на 90 дней (измеримо: цифра + срок)</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать, что стоит между тобой и этой целью прямо сейчас</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 2 · Расфокус</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Выписать ВСЕ свои текущие цели и направления</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Выбрать ОДНО главное — всё остальное заморозить на 90 дней</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Убрать из расписания всё, что не ведёт к выбранной цели</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 3 · Прошлое ≠ будущее</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Найти 3-5 решений из прошлого, которые привели тебя в текущую точку</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать: «Я сам выбрал ___, и я могу выбрать по-другому»</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать одно новое решение — какую «ветку реальности» ты выбираешь</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 4 · Среда и бессознательный саботаж</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать честно: «Почему мне может быть НЕ выгодно достичь своей цели?»</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Найти одного человека в своём окружении или в интернете с нужным результатом</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Сделать один «тест-драйв» — пережить опыт желаемой жизни вживую</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Месяц 2 -->
+    <div class="plan-month">
+      <div class="plan-month-header">
+        <div class="plan-month-num m2">2</div>
+        <div>
+          <div class="plan-month-title">Месяц 2: Сценарий и картина мира</div>
+          <div class="plan-month-sub">Урок 2 · Недели 5-8</div>
+        </div>
+      </div>
+      <div class="plan-weeks">
+        <div class="week">
+          <div class="week-title">Неделя 5 · Найти свой сценарий</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Перечитать все 8 сценариев и честно выбрать свой основной</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Записать: «Мой сценарий — ___, потому что в моей жизни это проявляется так: ___»</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Вспомнить 2-3 детских события, которые могли его сформировать</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 6 · Сценарий: конкретное решение</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Применить рекомендацию для своего сценария (см. карточки выше)</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать 10 окончаний «Если я выиграю, то...» — найти страх победы</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Взять одну задачу из откладываемых и довести до конца за 72 часа</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 7 · Картина мира о деньгах</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Выписать свои убеждения о деньгах: что плохого/опасного несёт богатство?</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Применить технику смены значений к каждому убеждению</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать новую версию убеждения, которая тебя двигает вперёд</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 8 · Финансовая база</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Начать откладывать 10% с каждого поступления — создать подушку</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Ввести планирование недели каждый понедельник (до начала «пожаров»)</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Поставить одну цель из желания, а не из страха — и сделать первый шаг к ней</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Месяц 3 -->
+    <div class="plan-month">
+      <div class="plan-month-header">
+        <div class="plan-month-num m3">3</div>
+        <div>
+          <div class="plan-month-title">Месяц 3: Реальность и действия</div>
+          <div class="plan-month-sub">Урок 3 · Недели 9-12</div>
+        </div>
+      </div>
+      <div class="plan-weeks">
+        <div class="week">
+          <div class="week-title">Неделя 9 · Разобраться с иллюзиями</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Определить свою главную иллюзию из 5-ти (которая больше всего резонирует)</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать 5-7 причин «почему я недостаточно» — и придать каждой новое значение</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Применить мышление «рецепта борща» к своему главному провалу</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 10 · Первые реальные действия</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Декомпозировать главную цель до ежедневных действий (что конкретно делать?)</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Сделать первое действие в реальном мире — позвонить клиенту, выложить первое видео, отправить предложение</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Ввести правило 72 часов: любая идея → действие за 72ч или удаляется</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 11 · Система, а не разовые задачи</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Написать систему для главной цели: стратегия, привычки, расписание, среда</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Каждый день задавать вопрос: «Что я сегодня сделал, что приблизило меня к цифре?»</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Устранить самый большой источник расфокуса в быту</span></li>
+          </ul>
+        </div>
+        <div class="week">
+          <div class="week-title">Неделя 12 · Итог и новый цикл</div>
+          <ul class="checklist">
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Оценить прогресс по цели — честно, в цифрах</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Найти нарушенный «ингредиент» — что конкретно не сработало и почему</span></li>
+            <li onclick="toggle(this)"><div class="check"></div><span class="text">Принять финальное решение на следующие 90 дней — с учётом опыта этого цикла</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- CHAT -->
+  <section class="section" id="chat" style="margin-bottom: 0;">
+    <div class="section-header">
+      <div class="section-num num-plan" style="background: linear-gradient(135deg, #06b6d4, #3b82f6);">💬</div>
+      <div>
+        <div class="section-title">Задать вопрос по материалу</div>
+        <div class="section-sub">AI отвечает на основе конспекта курса Миши Тимочки</div>
+      </div>
+    </div>
+
+    <div class="quick-actions">
+      <button class="qa-btn" onclick="askQuestion('Как определить свой денежный сценарий?')">🎭 Как найти свой сценарий?</button>
+      <button class="qa-btn" onclick="askQuestion('Что значит принять настоящее решение?')">⚡ Что значит принять решение?</button>
+      <button class="qa-btn" onclick="askQuestion('Как начать, если много страхов и неуверенности?')">😰 Как начать при страхах?</button>
+      <button class="qa-btn" onclick="askQuestion('Как выстроить систему, а не гоняться за разовыми задачами?')">⚙️ Как выстроить систему?</button>
+      <button class="qa-btn" onclick="askQuestion('Почему важно иметь только одну главную цель?')">🎯 Почему одна цель?</button>
+      <button class="qa-btn" onclick="askQuestion('Что делать с хейтом от близких людей?')">❤️ Хейт от близких</button>
+    </div>
+
+    <div class="chat-section">
+      <div class="chat-header">
+        <div class="chat-avatar">🧠</div>
+        <div>
+          <div class="chat-name">Ассистент по курсу</div>
+          <div class="chat-status">● отвечает по материалам Миши Тимочки</div>
+        </div>
+      </div>
+      <div class="chat-messages" id="chat-messages">
+        <div class="msg msg-bot">
+          Привет! Я помогаю разобраться в материалах бесплатного курса о денежном мышлении.<br><br>
+          Задавай вопросы по урокам — о причинах застревания, денежных сценариях, иллюзиях или плане на 90 дней. Буду отвечать только на основе того, что разобрано в курсе.
+        </div>
+      </div>
+      <div class="chat-input-wrap">
+        <input class="chat-input" id="chat-input" type="text" placeholder="Задай вопрос по материалу курса..." onkeypress="if(event.key==='Enter')sendMessage()">
+        <button class="chat-send" id="chat-send-btn" onclick="sendMessage()">Отправить</button>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Задача отмечена</div>
+
+<script>
+// ===== PROGRESS =====
+function updateProgress() {
+  const all = document.querySelectorAll('.checklist li');
+  const done = document.querySelectorAll('.checklist li.done');
+  const pct = Math.round((done.length / all.length) * 100);
+  document.getElementById('progress-fill').style.width = pct + '%';
+  document.getElementById('progress-pct').textContent = pct + '%';
+  localStorage.setItem('life-upgrade-progress', JSON.stringify(getState()));
+}
+
+function getState() {
+  const items = document.querySelectorAll('.checklist li');
+  const state = {};
+  items.forEach((el, i) => { state[i] = el.classList.contains('done'); });
+  return state;
+}
+
+function loadState() {
+  const saved = localStorage.getItem('life-upgrade-progress');
+  if (!saved) return;
+  const state = JSON.parse(saved);
+  const items = document.querySelectorAll('.checklist li');
+  items.forEach((el, i) => { if (state[i]) el.classList.add('done'); });
+  updateProgress();
+}
+
+function toggle(el) {
+  el.classList.toggle('done');
+  updateProgress();
+  showToast(el.classList.contains('done') ? '✓ Выполнено!' : '○ Снято');
+}
+
+// ===== TOAST =====
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+// ===== NAV =====
+function initNav() {
+  const sections = document.querySelectorAll('.section');
+  const links = document.querySelectorAll('nav a');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        links.forEach(l => l.classList.remove('active'));
+        const link = document.querySelector(`nav a[href="#${entry.target.id}"]`);
+        if (link) link.classList.add('active');
+      }
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  sections.forEach(s => observer.observe(s));
+}
+
+// ===== CHAT =====
+const CONTEXT = `
+Это трёхдневный бесплатный курс Миши Тимочки о денежном мышлении.
+
+УРОК 1 — 6 ПРИЧИН ЗАСТРЕВАНИЯ В ДЕНЬГАХ:
+1. Не принял финального решения. Решение = перейти в ту ветку реальности, где результат есть. Отсечь план Б.
+2. Застрял в прошлом. Прошлое не равно будущему. Жизнь — следствие прошлых решений, но можно начать новую главу.
+3. Расфокус — слишком много целей. За один период жизни можно измениться только в одном. Одна цель = фокус и энергия.
+4. Гонишься за разовыми задачами, а не строишь систему. Система = стратегия + дисциплина + привычки + среда, минимум год.
+5. Живёшь в болоте — нет новой среды. Хотеть можно только то, что знакомо. Нужна новая среда, новые люди, новый опыт.
+6. Бессознательный саботаж — тебе невыгодно расти. Мозг уже просчитал все риски и нашёл «оптимальную» точку.
+
+УРОК 2 — ДЕНЕЖНЫЕ СЦЕНАРИИ:
+Деньги — игра, где уровень = доход. Нужно прокачать внутренний слой (идентичность, сценарии, установки) и внешний слой (ниша, продукт, маркетинг, продажи).
+8 сценариев:
+1. Играть, чтобы выиграть — единственный здоровый. Стратег, гибкий, делегирует, отсекает лишнее.
+2. Играть, чтобы играть — любит процесс, не думает о результате (художник, нетворкер, вечный стартапер). Решение: измеримая цель на 90 дней.
+3. Играть, чтобы не выиграть — саботирует победу, боится её последствий. Решение: 10 окончаний «если я выиграю, то...», задача за 72 часа.
+4. Играть, чтобы не проиграть — жопник, троешник. Мотивирует страх, живёт от кризиса к кризису. Решение: подушка 10%, планирование до пожаров.
+5. Не играть, но хотеть выиграть — темщик, принцесса, воздухан, коллекционер вебинаров. Перекладывает ответственность. Решение: первое действие без подготовки, правило 72 часов.
+6. Не играть совсем.
+7. Играть, чтобы проиграть — жертва, ищет сочувствие через катастрофы.
+8. Играть, чтобы не играть — доказывает, что ничего не работает, и уходит.
+
+УРОК 3 — 5 ИЛЛЮЗИЙ И ПЛАН НА 90 ДНЕЙ:
+5 иллюзий:
+1. «Вот-вот» — жду события X, потом начну. Лечение: делай то, что можешь, с тем, что есть, там, где ты есть.
+2. «Готовлю нечто большое» — строю грандиозный проект, не сделав первого шага. Лечение: фокус на ближайшем шаге, не на миллионе.
+3. «Я недостаточен» — слишком толстый, нет макбука, много конкурентов. Лечение: техника смены значений — переформулируй недостаток как преимущество.
+4. «Я проклятый» — у других работает, у меня нет. Лечение: мышление «рецепта борща» — ищи нарушенный ингредиент, а не магическую причину.
+5. «Меня осудят» — чужие люди тебя не осудят на старте, им плевать. Близкие осуждают на старте, при успехе перестают смотреть. Хейт — это сообщение комментатора самому себе.
+
+ПЛАН НА 90 ДНЕЙ:
+1. Выбрать одну главную измеримую цель.
+2. Декомпозировать до конкретных действий.
+3. Определить ключевые ежедневные действия.
+4. Каждый день: «что я сегодня сделал, что приблизило меня к цифре?»
+5. Если 3 дня подряд ответ «ничего» — остановиться и найти нужное действие.
+`;
+
+function addMessage(text, isUser) {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = `msg ${isUser ? 'msg-user' : 'msg-bot'}`;
+  div.textContent = text;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'typing';
+  div.innerHTML = '<span></span><span></span><span></span>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+  return div;
+}
+
+async function sendMessage() {
+  const input = document.getElementById('chat-input');
+  const btn = document.getElementById('chat-send-btn');
+  const text = input.value.trim();
+  if (!text) return;
+
+  input.value = '';
+  btn.disabled = true;
+
+  addMessage(text, true);
+  const typing = addTyping();
+
+  try {
+    const response = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': window.ANTHROPIC_API_KEY || '',
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({
+        model: 'claude-haiku-4-5-20251001',
+        max_tokens: 800,
+        messages: [{
+          role: 'user',
+          content: `Ты ассистент по курсу Миши Тимочки о денежном мышлении. Отвечай ТОЛЬКО на основе материалов курса ниже. Отвечай по-русски, кратко и по делу (3-7 предложений). Не придумывай ничего за пределами курса.
+
+МАТЕРИАЛЫ КУРСА:
+${CONTEXT}
+
+ВОПРОС: ${text}`
+        }]
+      })
+    });
+
+    typing.remove();
+
+    if (!response.ok) {
+      if (response.status === 401) {
+        showLocalAnswer(text);
+      } else {
+        addMessage('Ошибка при обращении к API. Попробуй ещё раз.', false);
+      }
+    } else {
+      const data = await response.json();
+      addMessage(data.content[0].text, false);
+    }
+  } catch (e) {
+    typing.remove();
+    showLocalAnswer(text);
+  }
+
+  btn.disabled = false;
+}
+
+function showLocalAnswer(question) {
+  const q = question.toLowerCase();
+  let answer = '';
+
+  if (q.includes('сценарий') || q.includes('найти') && q.includes('свой')) {
+    answer = 'Перечитай описания всех 8 сценариев и честно спроси себя: какой из них описывает твоё поведение в деньгах большую часть времени? Ключевой признак — не то, каким хочешь быть, а то, как ты реально действуешь. Вспомни последние 3 месяца: ты саботировал победу? Ждал жопы для мотивации? Искал волшебную тему? Именно это — твой сценарий.';
+  } else if (q.includes('решени')) {
+    answer = 'Настоящее решение — это когда ты переходишь в ту ветку реальности, где результат уже есть, и отсекаешь план Б. Пример: решил бросить кальян — больше не берёшь его в рот никогда. Решил вести блог — снимаешь рилсы 2-3 раза в неделю без вопроса «моё это или не моё». Жизнь меняется именно в моменты принятых решений — не в моменты изучения очередного курса.';
+  } else if (q.includes('страх') || q.includes('неуверенност')) {
+    answer = 'Миша говорит: самый действенный способ победить страх — войти в него и увидеть, что мир не рухнул. Начни делать то, что боишься, в самом маленьком виде. Также используй технику смены значений: переформулируй каждый страх как преимущество. И помни — чужим людям на старте абсолютно плевать на тебя, они не будут осуждать.';
+  } else if (q.includes('систем')) {
+    answer = 'Система — это стратегия + дисциплина + привычки + среда, которая работает минимум год. В отличие от разовых задач («найти клиента»), система решает вопрос раз и навсегда («маркетинг на 100 клиентов в месяц»). Профи фокусируется на 1-2 ключевых задачах и доводит до ума, только потом переходит к следующей.';
+  } else if (q.includes('одна цель') || q.includes('одну цель') || q.includes('фокус')) {
+    answer = 'За один период жизни можно измениться только в одном направлении. Вода из пожарного шланга, направленная в одну точку, гнёт железо. Из распылителя — просто разлетается каплями. Когда у тебя одна цель — высвобождается огромное количество энергии. Когда 10 целей — расфокус и выгорание. 90% людей не достигают целей именно из-за расфокуса.';
+  } else if (q.includes('хейт') || q.includes('осужд') || q.includes('близк')) {
+    answer = 'С близкими людьми: поговори по душам, попроси конкретную поддержку — «ставь лайки, не подкалывай». Если откажутся — просто скрой от них эту сферу жизни. Важно понять: хейт от близких на старте — это их страх, что у тебя получится. Когда ты добьёшься успеха — они перестанут смотреть, потому что будет больно. Хейт в 99% — это сообщение комментатора самому себе, не тебе.';
+  } else {
+    answer = 'Чтобы отвечать на вопросы с помощью AI, нужно добавить API ключ Anthropic в переменную window.ANTHROPIC_API_KEY на этой странице. Пока что — загляни в нужный раздел конспекта выше, там подробно разобраны все темы курса.';
+  }
+
+  addMessage(answer, false);
+}
+
+function askQuestion(q) {
+  document.getElementById('chat-input').value = q;
+  sendMessage();
+  document.getElementById('chat').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== INIT =====
+document.addEventListener('DOMContentLoaded', () => {
+  loadState();
+  initNav();
+});
+</script>
+</body>
+</html>
